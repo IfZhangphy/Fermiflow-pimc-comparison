@@ -1,0 +1,682 @@
+{
+  "date": "2026-12-06",
+  "passed": true,
+  "stage": "Final standalone package for upload to an empty repository",
+  "file_count": 99,
+  "maximum_file_bytes": 459503,
+  "browser_upload_under_100_files": true,
+  "all_files_under_25_MiB": true,
+  "python_syntax_files": 47,
+  "actual_training_sources_byte_identical": 15,
+  "all_copied_python_checkpoints_npz_and_figures_byte_identical": true,
+  "windows_absolute_paths_in_public_text": [],
+  "credential_pattern_findings": [],
+  "metadata_path_relocations": [
+    "flow_code/SOURCE_SNAPSHOT.json",
+    "results/Z0_AUDIT_COMPLETE.json"
+  ],
+  "new_training_sampling_or_pimc_run": false,
+  "git_initialized": false,
+  "git_commit_or_push_executed": false,
+  "limitations": [
+    "Not a fresh numerical/GPU compatibility or convergence test.",
+    "Historical PIMC chain data and full raw coordinate samples are not included.",
+    "Credential scan covers known token/private-key text patterns, not every possible sensitive value."
+  ],
+  "markdown_render_validation": {
+    "passed": true,
+    "documents": 10,
+    "tables": 12,
+    "math_expressions": 11,
+    "math_errors": 0,
+    "engine": "GitHub live math-renderer and CSS; GFM-compatible Markdown table parser",
+    "viewport_width": 1440,
+    "horizontal_page_overflow": false,
+    "screenshots_visually_inspected": true,
+    "remote_repository_modified": false,
+    "scope": "All 11 math expressions exactly match the previously passed live GitHub rendering; current links, GFM tables and image files independently checked."
+  },
+  "documentation_changes": [
+    "README math/table repair and prominent design link",
+    "FLOW_DESIGN.md at repository root",
+    "docs/MODEL_DESIGN.md compatibility link",
+    "Markdown structure checks added to package verifier"
+  ],
+  "final_upload": {
+    "folder": "Fermiflow-pimc-comparison-FINAL",
+    "file_count": 99,
+    "top_level_items": [
+      ".gitattributes",
+      ".gitignore",
+      "FLOW_DESIGN.md",
+      "README.md",
+      "SHA256SUMS",
+      "THIRD_PARTY_NOTICES.md",
+      "checks",
+      "docs",
+      "figures",
+      "flow_code",
+      "latest_Z8",
+      "requirements.txt",
+      "results",
+      "tools"
+    ],
+    "content_folders": [
+      "checks",
+      "docs",
+      "figures",
+      "flow_code",
+      "latest_Z8",
+      "results",
+      "tools"
+    ],
+    "legacy_wrapper_directories_absent": true,
+    "case_sensitive_relative_links_checked": 79,
+    "relative_link_http_errors": 0,
+    "image_references_checked": 7,
+    "png_files_decoded": [
+      {
+        "file": "figures/Z0_audit.png",
+        "width": 2491,
+        "height": 1732,
+        "decoded": true
+      },
+      {
+        "file": "figures/Z0to7_with_Z0_PIMC.png",
+        "width": 2739,
+        "height": 1464,
+        "decoded": true
+      },
+      {
+        "file": "figures/Z8_energy_and_shell.png",
+        "width": 2681,
+        "height": 934,
+        "decoded": true
+      },
+      {
+        "file": "figures/Z8_radial_and_CDF.png",
+        "width": 2112,
+        "height": 1732,
+        "decoded": true
+      }
+    ],
+    "pdf_headers_checked": 4,
+    "unchanged_scientific_files_checked": 70,
+    "archive_layout": "Repository files directly at ZIP root, without an outer wrapper.",
+    "remote_deleted": false,
+    "remote_uploaded": false,
+    "remote_post_upload_verified": false
+  },
+  "relative_link_audit": [
+    {
+      "document": "FLOW_DESIGN.md",
+      "href": "README.md",
+      "target": "README.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "FLOW_DESIGN.md",
+      "href": "flow_code/scripts/fermiflow_jax.py",
+      "target": "flow_code/scripts/fermiflow_jax.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "FLOW_DESIGN.md",
+      "href": "flow_code/scripts/occupation_model.py",
+      "target": "flow_code/scripts/occupation_model.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "FLOW_DESIGN.md",
+      "href": "checks/PARAMETER_AUDIT.json",
+      "target": "checks/PARAMETER_AUDIT.json",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "FLOW_DESIGN.md",
+      "href": "flow_code/scripts/environment_field.py",
+      "target": "flow_code/scripts/environment_field.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "FLOW_DESIGN.md",
+      "href": "flow_code/scripts/correlation_field.py",
+      "target": "flow_code/scripts/correlation_field.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "FLOW_DESIGN.md",
+      "href": "flow_code/scripts/post_field.py",
+      "target": "flow_code/scripts/post_field.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "FLOW_DESIGN.md",
+      "href": "flow_code/scripts/train_joint.py",
+      "target": "flow_code/scripts/train_joint.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "FLOW_DESIGN.md",
+      "href": "flow_code/scripts/ode_kernels.py",
+      "target": "flow_code/scripts/ode_kernels.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "FLOW_DESIGN.md",
+      "href": "flow_code/scripts/ladder_io.py",
+      "target": "flow_code/scripts/ladder_io.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "FLOW_DESIGN.md",
+      "href": "docs/RESULTS.md",
+      "target": "docs/RESULTS.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "FLOW_DESIGN.md",
+      "href": "docs/CODE_GUIDE.md",
+      "target": "docs/CODE_GUIDE.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "README.md",
+      "href": "FLOW_DESIGN.md",
+      "target": "FLOW_DESIGN.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "README.md",
+      "href": "FLOW_DESIGN.md",
+      "target": "FLOW_DESIGN.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "README.md",
+      "href": "docs/CODE_GUIDE.md",
+      "target": "docs/CODE_GUIDE.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "README.md",
+      "href": "docs/RESULTS.md",
+      "target": "docs/RESULTS.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "README.md",
+      "href": "docs/REPRODUCIBILITY.md",
+      "target": "docs/REPRODUCIBILITY.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "README.md",
+      "href": "docs/UPLOAD_TO_GITHUB.md",
+      "target": "docs/UPLOAD_TO_GITHUB.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "README.md",
+      "href": "figures/Z8_radial_and_CDF.png",
+      "target": "figures/Z8_radial_and_CDF.png",
+      "image": true,
+      "status": 200
+    },
+    {
+      "document": "README.md",
+      "href": "figures/Z8_energy_and_shell.png",
+      "target": "figures/Z8_energy_and_shell.png",
+      "image": true,
+      "status": 200
+    },
+    {
+      "document": "README.md",
+      "href": "docs/RESULTS.md",
+      "target": "docs/RESULTS.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "README.md",
+      "href": "results/Z0_audit_README.md",
+      "target": "results/Z0_audit_README.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "README.md",
+      "href": "figures/Z0to7_with_Z0_PIMC.png",
+      "target": "figures/Z0to7_with_Z0_PIMC.png",
+      "image": true,
+      "status": 200
+    },
+    {
+      "document": "README.md",
+      "href": "results/ladder_summary.tsv",
+      "target": "results/ladder_summary.tsv",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "README.md",
+      "href": "results/intermediate_comparison.tsv",
+      "target": "results/intermediate_comparison.tsv",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "README.md",
+      "href": "docs/REPRODUCIBILITY.md",
+      "target": "docs/REPRODUCIBILITY.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "README.md",
+      "href": "flow_code/LICENSE.fwdlap",
+      "target": "flow_code/LICENSE.fwdlap",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "README.md",
+      "href": "THIRD_PARTY_NOTICES.md",
+      "target": "THIRD_PARTY_NOTICES.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "THIRD_PARTY_NOTICES.md",
+      "href": "flow_code/LICENSE.fwdlap",
+      "target": "flow_code/LICENSE.fwdlap",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../flow_code/scripts/fermiflow_jax.py",
+      "target": "flow_code/scripts/fermiflow_jax.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../flow_code/scripts/fermiflow_jax.py",
+      "target": "flow_code/scripts/fermiflow_jax.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../flow_code/scripts/environment_field.py",
+      "target": "flow_code/scripts/environment_field.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../flow_code/scripts/correlation_field.py",
+      "target": "flow_code/scripts/correlation_field.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../flow_code/scripts/post_field.py",
+      "target": "flow_code/scripts/post_field.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../flow_code/scripts/occupation_model.py",
+      "target": "flow_code/scripts/occupation_model.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../flow_code/scripts/ode_kernels.py",
+      "target": "flow_code/scripts/ode_kernels.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../flow_code/scripts/train_joint.py",
+      "target": "flow_code/scripts/train_joint.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../flow_code/scripts/ladder_io.py",
+      "target": "flow_code/scripts/ladder_io.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../flow_code/scripts/run_ladder.py",
+      "target": "flow_code/scripts/run_ladder.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../flow_code/scripts/evaluate_final.py",
+      "target": "flow_code/scripts/evaluate_final.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../flow_code/scripts/fwdlap.py",
+      "target": "flow_code/scripts/fwdlap.py",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../latest_Z8/run.json",
+      "target": "latest_Z8/run.json",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../checks/PARAMETER_AUDIT.json",
+      "target": "checks/PARAMETER_AUDIT.json",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../latest_Z8/checkpoint.pkl",
+      "target": "latest_Z8/checkpoint.pkl",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../latest_Z8/initial_checkpoint.pkl",
+      "target": "latest_Z8/initial_checkpoint.pkl",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../latest_Z8/code/",
+      "target": "latest_Z8/code",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../results/ladder_complete.json",
+      "target": "results/ladder_complete.json",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../results/Z8_final_evaluation_COMPLETE.json",
+      "target": "results/Z8_final_evaluation_COMPLETE.json",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/CODE_GUIDE.md",
+      "href": "../flow_code/README.zh.md",
+      "target": "flow_code/README.zh.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/MODEL_DESIGN.md",
+      "href": "../FLOW_DESIGN.md",
+      "target": "FLOW_DESIGN.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/REPRODUCIBILITY.md",
+      "href": "../checks/SOURCE_MANIFEST.json",
+      "target": "checks/SOURCE_MANIFEST.json",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/REPRODUCIBILITY.md",
+      "href": "../latest_Z8/run.json",
+      "target": "latest_Z8/run.json",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/REPRODUCIBILITY.md",
+      "href": "../requirements.txt",
+      "target": "requirements.txt",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/REPRODUCIBILITY.md",
+      "href": "../results/Z8_paired_differences.tsv",
+      "target": "results/Z8_paired_differences.tsv",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/REPRODUCIBILITY.md",
+      "href": "../results/Z8_final_summary.tsv",
+      "target": "results/Z8_final_summary.tsv",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/REPRODUCIBILITY.md",
+      "href": "../latest_Z8/training.tsv",
+      "target": "latest_Z8/training.tsv",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/REPRODUCIBILITY.md",
+      "href": "../flow_code/VALIDATION.json",
+      "target": "flow_code/VALIDATION.json",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/REPRODUCIBILITY.md",
+      "href": "../latest_Z8/COMPLETE.json",
+      "target": "latest_Z8/COMPLETE.json",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/REPRODUCIBILITY.md",
+      "href": "../results/ladder_complete.json",
+      "target": "results/ladder_complete.json",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/REPRODUCIBILITY.md",
+      "href": "../results/Z8_final_evaluation_COMPLETE.json",
+      "target": "results/Z8_final_evaluation_COMPLETE.json",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/REPRODUCIBILITY.md",
+      "href": "RESULTS.md",
+      "target": "docs/RESULTS.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/RESULTS.md",
+      "href": "../results/Z0_audit_README.md",
+      "target": "results/Z0_audit_README.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/RESULTS.md",
+      "href": "../results/Z0_PIMC_summary.tsv",
+      "target": "results/Z0_PIMC_summary.tsv",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/RESULTS.md",
+      "href": "../figures/Z0_audit.png",
+      "target": "figures/Z0_audit.png",
+      "image": true,
+      "status": 200
+    },
+    {
+      "document": "docs/RESULTS.md",
+      "href": "../figures/Z0to7_with_Z0_PIMC.png",
+      "target": "figures/Z0to7_with_Z0_PIMC.png",
+      "image": true,
+      "status": 200
+    },
+    {
+      "document": "docs/RESULTS.md",
+      "href": "../figures/Z8_radial_and_CDF.png",
+      "target": "figures/Z8_radial_and_CDF.png",
+      "image": true,
+      "status": 200
+    },
+    {
+      "document": "docs/RESULTS.md",
+      "href": "../figures/Z8_energy_and_shell.png",
+      "target": "figures/Z8_energy_and_shell.png",
+      "image": true,
+      "status": 200
+    },
+    {
+      "document": "docs/RESULTS.md",
+      "href": "../results/integration_check.tsv",
+      "target": "results/integration_check.tsv",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/RESULTS.md",
+      "href": "../results/Z8_final_summary.tsv",
+      "target": "results/Z8_final_summary.tsv",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/RESULTS.md",
+      "href": "../results/Z8_paired_differences.tsv",
+      "target": "results/Z8_paired_differences.tsv",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/RESULTS.md",
+      "href": "../results/Z8_comparison.tsv",
+      "target": "results/Z8_comparison.tsv",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/RESULTS.md",
+      "href": "../results/evaluation_consistency.tsv",
+      "target": "results/evaluation_consistency.tsv",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/RESULTS.md",
+      "href": "../results/ladder_summary.tsv",
+      "target": "results/ladder_summary.tsv",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/UPLOAD_TO_GITHUB.md",
+      "href": "../README.md",
+      "target": "README.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/UPLOAD_TO_GITHUB.md",
+      "href": "../FLOW_DESIGN.md",
+      "target": "FLOW_DESIGN.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/UPLOAD_TO_GITHUB.md",
+      "href": "RESULTS.md",
+      "target": "docs/RESULTS.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/UPLOAD_TO_GITHUB.md",
+      "href": "CODE_GUIDE.md",
+      "target": "docs/CODE_GUIDE.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/UPLOAD_TO_GITHUB.md",
+      "href": "REPRODUCIBILITY.md",
+      "target": "docs/REPRODUCIBILITY.md",
+      "image": false,
+      "status": 200
+    },
+    {
+      "document": "docs/UPLOAD_TO_GITHUB.md",
+      "href": "../checks/PACKAGE_VALIDATION.json",
+      "target": "checks/PACKAGE_VALIDATION.json",
+      "image": false,
+      "status": 200
+    }
+  ],
+  "external_link_checks": [
+    {
+      "url": "https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+      "status": 200,
+      "final_url": "https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository"
+    },
+    {
+      "url": "https://docs.jax.dev/en/latest/installation.html",
+      "status": 200,
+      "final_url": "https://docs.jax.dev/en/latest/installation.html"
+    },
+    {
+      "url": "https://github.com/fermiflow/CoulombGas",
+      "status": 200,
+      "final_url": "https://github.com/fermiflow/CoulombGas"
+    }
+  ]
+}

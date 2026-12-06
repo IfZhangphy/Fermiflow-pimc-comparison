@@ -1,0 +1,13 @@
+{
+  "N": 6,
+  "beta": 6,
+  "Z": 8,
+  "method": "SC exact-HO force-gradient",
+  "P": 16,
+  "links": 32,
+  "shell": 0.889978393893515,
+  "shell_stat_SE": 0.014891864866745392,
+  "E": 60.54292933496237,
+  "E_stat_SE": 0.025611126255592725,
+  "note": "Finite-step radial reference; last P12/P16 approximate 95% CDF difference bound .009455; not exact continuum energy."
+}
