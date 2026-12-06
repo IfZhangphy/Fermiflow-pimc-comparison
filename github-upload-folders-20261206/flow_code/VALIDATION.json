@@ -1,0 +1,106 @@
+{
+  "passed": true,
+  "unit_tests": {
+    "passed": true,
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "devices": [
+      "TFRT_CPU_0"
+    ],
+    "source_anchor_unchanged": true
+  },
+  "cpu_pipeline": {
+    "passed": true,
+    "scientific_result": false,
+    "real_updates_per_stage": 1,
+    "targets": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "effective_batch": 2,
+    "mcmc": 4,
+    "samples_per_stage": 4,
+    "final_repeats": 2,
+    "final_batch": 2,
+    "final_rk4_steps": [
+      8
+    ],
+    "actual_stages": [
+      {
+        "Z": 5,
+        "source_Z": 4,
+        "stage_updates": 1,
+        "total_inherited_updates": 501,
+        "actual_parent_sha256": "2e7568efa71a1996cd22bedefbafdbcedca02c5f5f47ecdca283b2048c793f2b",
+        "checkpoint_sha256": "64c0e550fa913995e75b8612e6f479bea7393f1e2c9b4d302ec0ba1c4b366866"
+      },
+      {
+        "Z": 6,
+        "source_Z": 5,
+        "stage_updates": 1,
+        "total_inherited_updates": 502,
+        "actual_parent_sha256": "64c0e550fa913995e75b8612e6f479bea7393f1e2c9b4d302ec0ba1c4b366866",
+        "checkpoint_sha256": "01f2316b682ddcd8b2d37aa52b1cac8f319705831eec2464925e4c588a446388"
+      },
+      {
+        "Z": 7,
+        "source_Z": 6,
+        "stage_updates": 1,
+        "total_inherited_updates": 503,
+        "actual_parent_sha256": "01f2316b682ddcd8b2d37aa52b1cac8f319705831eec2464925e4c588a446388",
+        "checkpoint_sha256": "1a8dec673849128cfd0fcc00177eb073c0656d0ad9683e436822041d47dcb06c"
+      },
+      {
+        "Z": 8,
+        "source_Z": 7,
+        "stage_updates": 1,
+        "total_inherited_updates": 504,
+        "actual_parent_sha256": "1a8dec673849128cfd0fcc00177eb073c0656d0ad9683e436822041d47dcb06c",
+        "checkpoint_sha256": "b0df90a959c96711aa06b9f73b40cdac1e0dd814bff16f0dc90e06b8258b9e88"
+      }
+    ]
+  },
+  "raw_evaluation_reconstruction": {
+    "passed": true,
+    "max_absolute_error": 0.0,
+    "checked": [
+      "E",
+      "F",
+      "K",
+      "Vtrap",
+      "Vee",
+      "S",
+      "geometry",
+      "radial_profiles",
+      "proposal"
+    ]
+  },
+  "bundled_anchor_unchanged": true,
+  "physics_core_unchanged": [
+    "fermiflow_jax.py",
+    "environment_field.py",
+    "correlation_field.py",
+    "post_field.py",
+    "occupation_model.py",
+    "ode_kernels.py",
+    "fwdlap.py"
+  ],
+  "training_entrypoint_change": "Only allowed-Z guard and error message: 7 to 8",
+  "bash_syntax_passed": true,
+  "ascii_archive_paths": true,
+  "text_LF": true,
+  "scientific_GPU_training_started": false,
+  "limitations": [
+    "CPU tiny test is software validation, not GPU memory/convergence assurance.",
+    "Historical training budgets differ.",
+    "PIMC is a finite-step radial reference, not certified continuum energy."
+  ],
+  "plot_visual_QA": {
+    "passed": true,
+    "checked": "CPU toy pipeline layout only; not scientific results",
+    "clipping_or_label_overlap": false
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "target_Z": 8,
+  "flow_steps": 16,
+  "repeats": 16,
+  "batch": 2048,
+  "mcmc": 4096,
+  "evaluation_seed": 931008,
+  "model_names": [
+    "ladder_Z8",
+    "historical_Z8_radial_joint200",
+    "historical_Z8_shape1000"
+  ],
+  "checkpoint_sha256": {
+    "ladder_Z8": "3edc22393a2a55a8630ac1027ee53e4df8636b319e721dd3b6ef2758aece523c",
+    "historical_Z8_radial_joint200": "07290d14f9137f4168b473e220cea902ab26b43b49a0482d438febd1ec56db02",
+    "historical_Z8_shape1000": "eb0c56cbd590a5b609e90eac4378f2426b6241a4f0b0c6424a936a29d901736c"
+  },
+  "sampling": "Common state labels and base coordinates; fixed proposal is .8 mean(p_model)+.2/K",
+  "uncertainty": "Monte Carlo repeat SE; excludes training seed, residual base MCMC, ODE and PIMC continuum errors",
+  "historical_budget_matched": false,
+  "source_sha256": {
+    "evaluate_final.py": "ebed6434a90559147e9e0be25cf45e8faddead02d57c9b1b6a64d8864184a053",
+    "fermiflow_jax.py": "55e1389b4a39a12fb69857927986ff747f3d99f5ad89de6566423bd6631f1111",
+    "ode_kernels.py": "e31de233a63963a5c4a74719c71b593005e416cc9a788d3b4378b2319d403a1d",
+    "occupation_model.py": "bfeae116d627e4fc699007fb6428ebeaf2949e39ec7f11e788c968fd071b7212"
+  },
+  "PIMC_reference_sha256": "e97c3c6a3659dea1317dda66b72d66a929297bc95430cb75e772f9d766f00519"
+}
