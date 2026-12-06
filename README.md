@@ -18,10 +18,9 @@
 
 ## 物理体系与当前模型
 
-$$
-H=\sum_{i=1}^{6}\left(-\frac12\nabla_i^2+\frac12|\mathbf r_i|^2\right)
-+Z\sum_{i<j}\frac1{|\mathbf r_i-\mathbf r_j|},\qquad \beta=6.
-$$
+```math
+H=\sum_{i=1}^{6}\left(-\frac{1}{2}\nabla_i^2+\frac{1}{2}\lvert\mathbf{r}_i\rvert^2\right)+Z\sum_{i<j}\frac{1}{\lvert\mathbf{r}_i-\mathbf{r}_j\rvert},\qquad\beta=6.
+```
 
 - 固定 N=6、全极化，采用二维谐振子 Slater 参考基，共524个多体态。
 - 跨态共享两段速度场ODE：主段包含一体、二体和邻域环境；后段包含显式三角形特征，并保持质心与内部总尺寸。
