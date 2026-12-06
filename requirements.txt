@@ -1,6 +1,0 @@
-# Minimal dependencies; not a complete environment lock.
-# JAX version is taken from latest_Z8/run.json.
-# Install compatible GPU components separately; see docs/REPRODUCIBILITY.md.
-jax==0.9.0.1
-numpy
-matplotlib
