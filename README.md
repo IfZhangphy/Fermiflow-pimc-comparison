@@ -29,7 +29,15 @@ d_{ij}=\frac{q_j-q_i}{\sqrt{9+\lVert q_j-q_i\rVert^2}},\qquad
 v_{ic}^{(1)}=\frac{1}{N-1}\sum_{j\ne i}a_{ijc}\,d_{ij}.
 $$
 
-第二轮用两个电子的标量环境以及 $v_{ic}^{(1)}\cdot v_{jc}^{(1)}$、$d_{ij}\cdot v_{ic}^{(1)}$、$d_{ij}\cdot v_{jc}^{(1)}$ 等旋转与镜像不变量，生成新的标量权重 $b_{ijc},g_{ijc}$：
+第二轮用两个电子的标量环境，以及邻居方向与两侧环境矢量的内积，生成新的标量权重。用于构造消息的旋转与镜像不变量写为
+
+$$
+v_{ic}^{(1)}\cdot v_{jc}^{(1)},\qquad
+d_{ij}\cdot v_{ic}^{(1)},\qquad
+d_{ij}\cdot v_{jc}^{(1)}.
+$$
+
+网络根据这些不变量计算标量权重 $b_{ijc}$ 和 $g_{ijc}$：
 
 $$
 v_{ic}^{(2)}=v_{ic}^{(1)}+\frac{1}{N-1}\sum_{j\ne i}
