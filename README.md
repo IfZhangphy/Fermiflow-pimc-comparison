@@ -30,7 +30,7 @@ q_i=x_i-\bar{x},
 r_{ij}=\lVert q_j-q_i\rVert.
 $$
 
-五个输入量为两个半径特征、一个间距特征、一个距离高斯特征和 ODE 时间：
+两个半径特征定义为：
 
 $$
 \rho_i=\frac{\lVert q_i\rVert^2}{9+\lVert q_i\rVert^2},
@@ -38,49 +38,54 @@ $$
 \rho_j=\frac{\lVert q_j\rVert^2}{9+\lVert q_j\rVert^2},
 $$
 
+间距特征和距离高斯特征定义为：
+
 $$
 s_{ij}=\frac{r_{ij}^2}{9+r_{ij}^2},
 \qquad
-g_{ij}=\exp\left(-\frac{r_{ij}^2}{18}\right),
-\qquad
+g_{ij}=\exp\left(-\frac{r_{ij}^2}{18}\right).
+$$
+
+第五个输入是当前 ODE 时间 `t`。
+
+将它们组成输入向量：
+
+$$
 z_{ij}=[\rho_i,\rho_j,s_{ij},g_{ij},t]\in\mathbb{R}^5.
 $$
 
-第一层 MLP 的隐藏宽度为 6，输出宽度为 9：
+两轮 `vector330` 的第一层 MLP 隐藏宽度为 6，输出宽度为 9：
 
 $$
 \begin{aligned}
 h_{ij} &= \tanh(z_{ij}W_1+b_1),\\
 m_{ij} &= \tanh(h_{ij}W_2),\\
-W_1 &\in \mathbb{R}^{5\times6},
-\qquad b_1\in\mathbb{R}^6,
-\qquad W_2\in\mathbb{R}^{6\times9}.
+W_1 &\in \mathbb{R}^{5\times6},\\
+b_1 &\in \mathbb{R}^{6},\\
+W_2 &\in \mathbb{R}^{6\times9}.
 \end{aligned}
 $$
 
-输出的前 6 个分量是标量消息，后 3 个分量是方向权重：
+输出的前 6 个分量是标量消息，后 3 个分量是方向权重。方向通道编号为 `c=1,2,3`：
 
 $$
-a_{ijc}=m_{ij,6+c},
-\qquad c=1,2,3.
+a_{ijc}=m_{ij,6+c}.
 $$
 
-这些权重可以为正或负。每个权重乘以一条平滑的相对方向，再对电子 `i` 的所有邻居求和：
+这些权重可以为正或负。每个权重乘以平滑的相对方向，再对电子 `i` 的所有邻居求和：
 
 $$
 d_{ij}=
 \frac{q_j-q_i}
 {\sqrt{9+\lVert q_j-q_i\rVert^2}},
 \qquad
-v_{ic}^{(1)}
-=
-\frac{1}{N-1}
-\sum_{j\ne i}a_{ijc}d_{ij}.
+v_{ic}^{(1)}=
+\frac{1}{N-1}\sum_{j\ne i}a_{ijc}d_{ij}.
 $$
 
-因此，每个电子得到 6 个标量环境分量和 3 个二维环境向量。第一层的 `a_ijc` 只由电子对 `(i,j)` 的五个输入决定。第三个电子不会直接改变这对电子的第一层权重；其他电子会通过邻居方向求和影响汇总后的环境向量，再进入第二层。单轮 `vector327` 使用相同的输入和输出宽度，隐藏宽度为 21。
+因此，每个电子汇总邻居贡献后得到 6 个标量环境分量和 3 个二维环境向量。第一层的 `a_ijc` 只读取这一对电子的五个输入，第三个电子不会直接改变这对电子的第一层权重。其他电子会通过各自方向贡献进入求和结果 `v_i^(1)`，第二层再读取汇总后的环境表示。单轮 `vector327` 的第一层仍输入 5 个标量、输出 9 个分量，隐藏宽度为 21。
 
-第二层读取两侧电子的标量环境、粒子间距，以及环境向量之间的旋转和镜像不变量：
+第二层使用两侧电子的标量环境、粒子间距和环境方向关系。用到的旋转与镜像不变量包括：
 
 $$
 v_{ic}^{(1)}\cdot v_{jc}^{(1)},
@@ -90,25 +95,20 @@ d_{ij}\cdot v_{ic}^{(1)},
 d_{ij}\cdot v_{jc}^{(1)}.
 $$
 
-网络根据这些量生成标量权重 `b_ijc` 和 `g_ijc`，用于更新环境向量：
+网络根据这些不变量和标量环境生成权重 `b_ijc`、`g_ijc`，再更新向量环境：
 
 $$
-v_{ic}^{(2)}
-=
-v_{ic}^{(1)}
-+
-\frac{1}{N-1}
-\sum_{j\ne i}
+v_{ic}^{(2)}=
+v_{ic}^{(1)}+
+\frac{1}{N-1}\sum_{j\ne i}
 \left(
-b_{ijc}d_{ij}
-+
-g_{ijc}v_{jc}^{(1)}
+b_{ijc}d_{ij}+g_{ijc}v_{jc}^{(1)}
 \right).
 $$
 
-最后一项把邻居自身的环境方向纳入电子 `i` 的表示。因此，即使电子对 `(i,j)` 的间距相同，周围其他电子仍可能通过改变两侧汇总的环境向量，影响第二层消息和最终速度。
+最后一项把邻居自身的环境方向纳入电子 `i` 的表示。因此，即使电子对 `(i,j)` 间距相同，周围其他电子仍可能通过改变两侧汇总的环境向量，影响第二层消息和最终速度。
 
-读出层将径向位移与环境向量组合，减去所有电子速度的平均值，得到原始速度 `u_i`。新增后段再投影掉整体膨胀或收缩分量：
+读出层将径向位移与环境向量组合，减去所有电子速度的平均值，得到原始速度 `u_i`。新增后段的 ODE 为：
 
 $$
 I=\sum_k\lVert q_k\rVert^2,
@@ -117,7 +117,7 @@ I=\sum_k\lVert q_k\rVert^2,
 \frac{Iu_i-q_i\sum_k q_k\cdot u_k}{I+1}.
 $$
 
-连续时间下，新增后段满足质心速度为零、内部惯量不变：
+连续时间下，质心速度为零，内部惯量不变：
 
 $$
 \sum_i\dot{x}_i=0,
@@ -125,11 +125,11 @@ $$
 \frac{dI}{dt}=0.
 $$
 
-单个电子仍可向内或向外移动，只要电子间位移相互补偿。这样新增后段可以调整壳层形状，同时保持整体尺寸。初始读出权重为零，因此新增后段从恒等映射开始学习。新速度场的散度由 JAX 自动微分计算完整的 12×12 坐标雅可比矩阵的迹。[速度场源码](Z8-equivariant-SR/FermiFlow-code/equivariant_field.py)
+单个电子仍可向内或向外移动，只要电子间位移相互补偿。新增后段可以调整壳层形状，同时保持整体尺寸。初始读出权重为零，因此新增后段从恒等映射开始学习。新速度场的散度由 JAX 自动微分计算完整的 12×12 坐标雅可比矩阵的迹。[速度场源码](Z8-equivariant-SR/FermiFlow-code/equivariant_field.py)
 
 ### SR 怎样选择一步更新？
 
-随机重构（stochastic reconfiguration，SR）根据波函数对参数变化的敏感度调整自由能下降方向。令 `O_a` 表示对数振幅对参数的导数：
+随机重构（stochastic reconfiguration，SR）根据波函数对参数变化的敏感度调整自由能下降方向。令 `O_a` 表示对数振幅对参数 `theta_a` 的导数：
 
 $$
 O_a=\frac{\partial\log|\psi(x,s)|}{\partial\theta_a},
@@ -138,15 +138,11 @@ $$
 其中 `s` 是离散参考态。代码用重要性加权样本估计 Flow 参数块的协方差，并用类别分布的 Fisher 矩阵处理态占据参数：
 
 $$
-G_{\mathrm{flow}}
-=
-\langle OO^\top\rangle_w
--
+G_{\mathrm{flow}}=
+\langle OO^\top\rangle_w-
 \langle O\rangle_w\langle O\rangle_w^\top,
 \qquad
-G_{\mathrm{occ}}
-=
-\mathrm{diag}(p)-pp^\top.
+G_{\mathrm{occ}}=\operatorname{diag}(p)-pp^\top.
 $$
 
 对每个参数块加入阻尼，得到矩阵 `H`，再计算下降方向和原始更新：
@@ -160,8 +156,7 @@ $$
 SR 将更新在该度规下的平方长度限制在上限 `epsilon` 内：
 
 $$
-\Delta\theta
-=
+\Delta\theta=
 d\min\left(
 1,
 \sqrt{\frac{\epsilon}{d^\top H d}}
