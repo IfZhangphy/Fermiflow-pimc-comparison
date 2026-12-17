@@ -22,72 +22,153 @@ SR 在原架构上也降低了自由能（−0.02471 ± 0.00278）。等变模�
 
 ### 速度场怎样表达内外壳的协同位移？
 
-在一个内侧、五个外侧电子的典型构型中，内侧电子的邻居方向容易相互抵消，外侧电子的邻居往往集中在一侧。对每个有序电子对 $(i,j)$，第一层输入 5 个标量。令去质心坐标 $q_i=x_i-\bar{x}$、粒子间距 $r_{ij}=\lVert q_j-q_i\rVert$，输入为两个半径特征 $\rho_i=\lVert q_i\rVert^2/(9+\lVert q_i\rVert^2)$、$\rho_j$，间距特征 $s_{ij}=r_{ij}^2/(9+r_{ij}^2)$、距离高斯特征 $g_{ij}=\exp(-r_{ij}^2/18)$，以及 ODE 时间 $t$：
+在一个内侧、五个外侧电子的典型构型中，内侧电子周围的邻居方向容易相互抵消，外侧电子的邻居方向则往往集中在一侧。两轮 `vector330` 的第一层对每个有序电子对 `(i,j)` 读取五个标量。去质心坐标和粒子间距定义为：
 
 $$
+q_i=x_i-\bar{x},
+\qquad
+r_{ij}=\lVert q_j-q_i\rVert.
+$$
+
+五个输入量为两个半径特征、一个间距特征、一个距离高斯特征和 ODE 时间：
+
+$$
+\rho_i=\frac{\lVert q_i\rVert^2}{9+\lVert q_i\rVert^2},
+\qquad
+\rho_j=\frac{\lVert q_j\rVert^2}{9+\lVert q_j\rVert^2},
+$$
+
+$$
+s_{ij}=\frac{r_{ij}^2}{9+r_{ij}^2},
+\qquad
+g_{ij}=\exp\left(-\frac{r_{ij}^2}{18}\right),
+\qquad
 z_{ij}=[\rho_i,\rho_j,s_{ij},g_{ij},t]\in\mathbb{R}^5.
 $$
 
-两轮 `vector330` 的第一层 MLP 隐藏宽度为 6，输出宽度为 9：
+第一层 MLP 的隐藏宽度为 6，输出宽度为 9：
 
 $$
 \begin{aligned}
 h_{ij} &= \tanh(z_{ij}W_1+b_1),\\
 m_{ij} &= \tanh(h_{ij}W_2),\\
-W_1 &\in \mathbb{R}^{5\times6},\quad b_1\in\mathbb{R}^6,\quad W_2\in\mathbb{R}^{6\times9}.
+W_1 &\in \mathbb{R}^{5\times6},
+\qquad b_1\in\mathbb{R}^6,
+\qquad W_2\in\mathbb{R}^{6\times9}.
 \end{aligned}
 $$
 
-输出 $m_{ij}$ 的前 6 个分量是标量消息，后 3 个分量是方向权重 $a_{ijc}=m_{ij,6+c}$，其中 $c=1,2,3$。这些权重是可正可负的标量，不是概率。每条相对方向为
+输出的前 6 个分量是标量消息，后 3 个分量是方向权重：
 
 $$
-d_{ij}=\frac{q_j-q_i}{\sqrt{9+\lVert q_j-q_i\rVert^2}},\qquad
-v_{ic}^{(1)}=\frac{1}{N-1}\sum_{j\ne i}a_{ijc}\,d_{ij}.
+a_{ijc}=m_{ij,6+c},
+\qquad c=1,2,3.
 $$
 
-因此，每个电子汇总邻居贡献后得到 6 个标量环境和 3 个二维环境向量。第一层的 $a_{ijc}$ 只读取这一对电子的 5 个输入，第三个电子不会直接改变这对电子的第一层权重。第三个及其他电子会通过各自方向贡献进入求和结果 $v_i^{(1)}$，第二层再读取这些汇总后的环境表示。单轮 `vector327` 的第一层仍输入 5 个标量、输出 9 个分量，但隐藏宽度为 21。
-
-第二轮用两侧电子的标量环境、粒子间距和环境方向关系生成新消息。所用的旋转与镜像不变量包括
+这些权重可以为正或负。每个权重乘以一条平滑的相对方向，再对电子 `i` 的所有邻居求和：
 
 $$
-v_{ic}^{(1)}\cdot v_{jc}^{(1)},\qquad
-d_{ij}\cdot v_{ic}^{(1)},\qquad
+d_{ij}=
+\frac{q_j-q_i}
+{\sqrt{9+\lVert q_j-q_i\rVert^2}},
+\qquad
+v_{ic}^{(1)}
+=
+\frac{1}{N-1}
+\sum_{j\ne i}a_{ijc}d_{ij}.
+$$
+
+因此，每个电子得到 6 个标量环境分量和 3 个二维环境向量。第一层的 `a_ijc` 只由电子对 `(i,j)` 的五个输入决定。第三个电子不会直接改变这对电子的第一层权重；其他电子会通过邻居方向求和影响汇总后的环境向量，再进入第二层。单轮 `vector327` 使用相同的输入和输出宽度，隐藏宽度为 21。
+
+第二层读取两侧电子的标量环境、粒子间距，以及环境向量之间的旋转和镜像不变量：
+
+$$
+v_{ic}^{(1)}\cdot v_{jc}^{(1)},
+\qquad
+d_{ij}\cdot v_{ic}^{(1)},
+\qquad
 d_{ij}\cdot v_{jc}^{(1)}.
 $$
 
-网络根据这些不变量及标量环境计算标量权重 $b_{ijc}$ 和 $g_{ijc}$：
+网络根据这些量生成标量权重 `b_ijc` 和 `g_ijc`，用于更新环境向量：
 
 $$
-v_{ic}^{(2)}=v_{ic}^{(1)}+\frac{1}{N-1}\sum_{j\ne i}
-\left(b_{ijc}\,d_{ij}+g_{ijc}\,v_{jc}^{(1)}\right).
+v_{ic}^{(2)}
+=
+v_{ic}^{(1)}
++
+\frac{1}{N-1}
+\sum_{j\ne i}
+\left(
+b_{ijc}d_{ij}
++
+g_{ijc}v_{jc}^{(1)}
+\right).
 $$
 
-最后一项把邻居自身的环境方向传给电子 $i$。因此，即使电子对 $(i,j)$ 间距相同，周围其他电子仍可能通过改变两侧汇总的环境向量，影响第二轮消息和最终速度。读出层组合径向位移与这些环境向量，减去平均速度后得到原始速度 $u_i$。新增后段的 ODE 为
+最后一项把邻居自身的环境方向纳入电子 `i` 的表示。因此，即使电子对 `(i,j)` 的间距相同，周围其他电子仍可能通过改变两侧汇总的环境向量，影响第二层消息和最终速度。
+
+读出层将径向位移与环境向量组合，减去所有电子速度的平均值，得到原始速度 `u_i`。新增后段再投影掉整体膨胀或收缩分量：
 
 $$
-I=\sum_k\lVert q_k\rVert^2,\qquad
-\dot{x}_i=\frac{Iu_i-q_i\sum_k q_k\cdot u_k}{I+1}.
+I=\sum_k\lVert q_k\rVert^2,
+\qquad
+\dot{x}_i=
+\frac{Iu_i-q_i\sum_k q_k\cdot u_k}{I+1}.
 $$
 
-连续时间下，质心速度满足 $\sum_i\dot{x}_i=0$，内部惯量满足 $dI/dt=0$。电子仍可向内或向外作补偿位移，因而能在整体大小固定时重排壳层。初始读出权重为零，后段从恒等映射开始学习。新增场用 JAX 自动微分计算完整 $12\times12$ 速度 Jacobian 的迹作为散度。[速度场源码](Z8-equivariant-SR/FermiFlow-code/equivariant_field.py)
+连续时间下，新增后段满足质心速度为零、内部惯量不变：
+
+$$
+\sum_i\dot{x}_i=0,
+\qquad
+\frac{dI}{dt}=0.
+$$
+
+单个电子仍可向内或向外移动，只要电子间位移相互补偿。这样新增后段可以调整壳层形状，同时保持整体尺寸。初始读出权重为零，因此新增后段从恒等映射开始学习。新速度场的散度由 JAX 自动微分计算完整的 12×12 坐标雅可比矩阵的迹。[速度场源码](Z8-equivariant-SR/FermiFlow-code/equivariant_field.py)
 
 ### SR 怎样选择一步更新？
 
-随机重构（stochastic reconfiguration，SR）按波函数对参数变化的敏感度调整自由能下降方向。对实波函数，令 Oₐ 表示对数振幅 log|ψ(x,s)| 对参数 θₐ 的导数，其中 s 是离散参考态。代码从重要性加权样本估计 Flow 块的协方差，态占据 logits 使用类别分布的 Fisher 矩阵：
+随机重构（stochastic reconfiguration，SR）根据波函数对参数变化的敏感度调整自由能下降方向。令 `O_a` 表示对数振幅对参数的导数：
 
 $$
-G_{\mathrm{flow}}=\langle OO^\top\rangle_w-\langle O\rangle_w\langle O\rangle_w^\top,\qquad
-G_{\mathrm{occ}}=\mathrm{diag}(p)-pp^\top.
+O_a=\frac{\partial\log|\psi(x,s)|}{\partial\theta_a},
 $$
 
-对每个块，记 H=G+λI（I 为单位矩阵），先求带阻尼的下降步 d，再把更新的度量平方长度限制在 ε 以内：
+其中 `s` 是离散参考态。代码用重要性加权样本估计 Flow 参数块的协方差，并用类别分布的 Fisher 矩阵处理态占据参数：
 
 $$
-d=-\eta H^{-1}\nabla F,\qquad
-\Delta\theta=d\min\left(1,\sqrt{\frac{\epsilon}{d^\top H d}}\right).
+G_{\mathrm{flow}}
+=
+\langle OO^\top\rangle_w
+-
+\langle O\rangle_w\langle O\rangle_w^\top,
+\qquad
+G_{\mathrm{occ}}
+=
+\mathrm{diag}(p)-pp^\top.
 $$
 
-零梯度对应零更新。固定 SR 使用 λ=10⁻³、η=0.1、ε=10⁻⁴。这允许相互补偿的参数协同移动，同时约束会大幅改变当前波函数的更新。[SR 源码](Z8-equivariant-SR/FermiFlow-code/sr.py) · [运行参数](Z8-equivariant-SR/run.json)
+对每个参数块加入阻尼，得到矩阵 `H`，再计算下降方向和原始更新：
+
+$$
+H=G+\lambda I,
+\qquad
+d=-\eta H^{-1}\nabla F.
+$$
+
+SR 将更新在该度规下的平方长度限制在上限 `epsilon` 内：
+
+$$
+\Delta\theta
+=
+d\min\left(
+1,
+\sqrt{\frac{\epsilon}{d^\top H d}}
+\right).
+$$
+
+当前固定 SR 使用 `lambda=1e-3`、`eta=0.1`、`epsilon=1e-4`。度规会调整不同参数方向的步幅，信任域则限制单次更新对模型分布造成的变化。[SR 源码](Z8-equivariant-SR/FermiFlow-code/sr.py) · [运行参数](Z8-equivariant-SR/run.json)
 
 ### 长训练后，与 PIMC 接近到什么程度？
 
