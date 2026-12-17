@@ -1,0 +1,13 @@
+experiment,arm,phase,observable,mean,SE,comparison
+Optimizer comparison,Cosine-decayed Adam · 100 updates,scaled,F,60.46963063377109,0.0049295089571309994,initial architecture
+Optimizer comparison,Cosine-decayed Adam · 100 updates,scaled,virial,-0.13544813398199418,0.11054009524119913,initial architecture
+Optimizer comparison,Cosine-decayed Adam · 100 updates,scaled,shell,1.0611572265625,0.006048686485967247,initial architecture
+Optimizer comparison,Block SR · 100 updates,scaled,F,60.44492370909351,0.0032068495152261143,initial architecture
+Optimizer comparison,Block SR · 100 updates,scaled,virial,-0.1277034402922893,0.10576895510398134,initial architecture
+Optimizer comparison,Block SR · 100 updates,scaled,shell,1.04815673828125,0.0046514464276328545,initial architecture
+SR radius schedule,Fixed SR · 200 updates,scaled,F,60.41221341905195,0.002618306065177762,same epoch-100 starting checkpoint
+SR radius schedule,Fixed SR · 200 updates,scaled,virial,-0.13538883389228895,0.10777513750160261,same epoch-100 starting checkpoint
+SR radius schedule,Fixed SR · 200 updates,scaled,shell,0.97442626953125,0.004274640208714142,same epoch-100 starting checkpoint
+SR radius schedule,Annealed SR · 200 updates,scaled,F,60.41268961784503,0.0023521216605634607,same epoch-100 starting checkpoint
+SR radius schedule,Annealed SR · 200 updates,scaled,virial,-0.13132083072814038,0.1091592056140132,same epoch-100 starting checkpoint
+SR radius schedule,Annealed SR · 200 updates,scaled,shell,0.9822998046875,0.004160380162354247,same epoch-100 starting checkpoint

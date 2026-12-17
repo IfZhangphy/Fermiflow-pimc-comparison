@@ -1,0 +1,9 @@
+epoch,shell,shell_second,peak_minus_valley,source,uncertainty
+100,0.9942016602,0.4595947266,-0.1033528646,paired independent evaluation,reported paired SE
+200,0.9744262695,0.4538574219,-0.0616455078,paired independent evaluation,reported paired SE
+250,0.9638061523,0.4508666992,-0.0362142,paired independent evaluation,reported paired SE
+300,0.9559326172,0.4463500977,-0.0284831,paired independent evaluation,reported paired SE
+350,0.9591064,0.4505005,-0.0268555,paired independent evaluation,reported paired SE
+400,0.9455566,0.444519,-0.0244141,paired independent evaluation,not retained in summary table
+850,0.92236328125,0.427734375,0.06266276041666669,local checkpoint sampling; 8 batches x 512,batch SE; scale estimated from final 20 training history rows
+900,0.91552734375,0.4248046875,0.06103515625000004,local checkpoint sampling; 8 batches x 512,batch SE; scale estimated from final 20 training history rows

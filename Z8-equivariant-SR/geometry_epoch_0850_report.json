@@ -1,0 +1,154 @@
+{
+  "epoch": 850,
+  "scale": 0.9952243503449107,
+  "scale_source": "virial optimum from final 20 training-history rows in checkpoint",
+  "repeats": 8,
+  "batch": 512,
+  "total_samples": 4096,
+  "base_mcmc_steps": 65536,
+  "flow": {
+    "shell": {
+      "mean": 0.92236328125,
+      "SE": 0.01521303127958357
+    },
+    "shell_first": {
+      "mean": 0.412109375,
+      "SE": 0.008376346569351604
+    },
+    "shell_second": {
+      "mean": 0.427734375,
+      "SE": 0.005730064949194434
+    },
+    "double_inner": {
+      "mean": 0.144775390625,
+      "SE": 0.00481874118568755
+    },
+    "Q5": {
+      "mean": 0.31471638925153866,
+      "SE": 0.002733399151252293
+    },
+    "radial_gap": {
+      "mean": 1.1150258725077018,
+      "SE": 0.009047367598851618
+    },
+    "inner_peak_density": {
+      "mean": 0.80810546875,
+      "SE": 0.02125477271528811
+    },
+    "valley_density": {
+      "mean": 0.7454427083333334,
+      "SE": 0.011343295124302889
+    },
+    "peak_minus_valley": {
+      "mean": 0.06266276041666669,
+      "SE": 0.027674399362770965
+    },
+    "CDF_r2": {
+      "mean": 0.2506510416666667,
+      "SE": 0.0014466462267766296
+    }
+  },
+  "comparisons": {
+    "shell": {
+      "flow": {
+        "mean": 0.92236328125,
+        "SE": 0.01521303127958357
+      },
+      "PIMC_M56": {
+        "mean": 0.8949621075199122,
+        "SE": 0.023412096426340352
+      },
+      "flow_minus_PIMC": 0.02740117373008777
+    },
+    "shell_first": {
+      "flow": {
+        "mean": 0.412109375,
+        "SE": 0.008376346569351604
+      },
+      "PIMC_M56": {
+        "mean": 0.42303089982175685,
+        "SE": 0.01605781779810699
+      },
+      "flow_minus_PIMC": -0.010921524821756845
+    },
+    "shell_second": {
+      "flow": {
+        "mean": 0.427734375,
+        "SE": 0.005730064949194434
+      },
+      "PIMC_M56": {
+        "mean": 0.4073492246999157,
+        "SE": 0.009688800245071018
+      },
+      "flow_minus_PIMC": 0.02038515030008431
+    },
+    "double_inner": {
+      "flow": {
+        "mean": 0.144775390625,
+        "SE": 0.00481874118568755
+      },
+      "PIMC_M56": {
+        "mean": 0.13057831216423582,
+        "SE": 0.006525682363298902
+      },
+      "flow_minus_PIMC": 0.014197078460764179
+    },
+    "Q5": {
+      "flow": {
+        "mean": 0.31471638925153866,
+        "SE": 0.002733399151252293
+      },
+      "PIMC_M56": {
+        "mean": 0.3018745192894464,
+        "SE": 0.008852208611051238
+      },
+      "flow_minus_PIMC": 0.012841869962092245
+    },
+    "radial_gap": {
+      "flow": {
+        "mean": 1.1150258725077018,
+        "SE": 0.009047367598851618
+      },
+      "PIMC_M56": {
+        "mean": 1.089619409088571,
+        "SE": 0.02903178593812058
+      },
+      "flow_minus_PIMC": 0.025406463419130887
+    },
+    "peak_minus_valley": {
+      "flow": {
+        "mean": 0.06266276041666669,
+        "SE": 0.027674399362770965
+      },
+      "PIMC_M56": {
+        "mean": 0.05649260871393724,
+        "SE": 0.01759954302506793
+      },
+      "flow_minus_PIMC": 0.006170151702729443
+    },
+    "virial": {
+      "flow": {
+        "mean": null,
+        "SE": null
+      },
+      "PIMC_theory": {
+        "mean": 0.0,
+        "SE": 0.0
+      },
+      "note": "Local-energy re-evaluation was not run on CPU."
+    },
+    "radial_CDF": {
+      "max_abs_gap": 0.008480749997371473,
+      "radius": 1.7999999999999998,
+      "gap_at_3_15": -0.0005225336314053086,
+      "PIMC_reference": "high-order SC P16"
+    }
+  },
+  "uncertainty": "SE across 8 independently initialized MCMC endpoint batches",
+  "notes": [
+    "Geometry samples were generated from the saved epoch-850 checkpoint.",
+    "Flow scale was estimated from checkpoint training energy components.",
+    "PIMC radial reference is SC P16; geometric observables are primitive M56.",
+    "Free energy and Virial are not independently re-evaluated locally."
+  ]
+}

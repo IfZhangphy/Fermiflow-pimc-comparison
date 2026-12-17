@@ -1,0 +1,10 @@
+experiment,observable,delta,paired_SE,protocol
+SR − annealed Adam · 100 updates,shell,-0.01300048828125,0.0032857911481515346,same initial architecture and paired evaluation seeds
+Free post − projected post · 100 updates,shell,0.00372314453125,0.0010758721644158994,same Z8 SR starting checkpoint and seed
+Single inward feature − shape control · 100 updates,shell,0.0008544921875,0.0007072858464939051,same Z8 SR starting checkpoint and seed
+Two-layer equivariant − shape control · 100 updates,shell,-0.03790283203125,0.0011109164943629189,same Z8 SR starting checkpoint and seed
+Annealed SR − fixed SR · epoch 200,shell,0.00787353515625,0.001312914711445935,both resumed from the same epoch-100 checkpoint
+Free post − projected post · 100 updates,peak_minus_valley,0.001220703125,0.00488038986899005,same Z8 SR starting checkpoint and seed
+Single inward feature − shape control · 100 updates,peak_minus_valley,0.003662109375,0.004742747896701377,same Z8 SR starting checkpoint and seed
+Two-layer equivariant − shape control · 100 updates,peak_minus_valley,0.061442057291666644,0.014231568046151815,same Z8 SR starting checkpoint and seed
+Annealed SR − fixed SR · epoch 200,peak_minus_valley,-0.0048828125,0.002901781988083286,both resumed from the same epoch-100 checkpoint
