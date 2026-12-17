@@ -8,7 +8,7 @@
 
 ### 哪一项改动有可测收益？
 
-壳层数是每个构型中落在 $1<r<2$ 的平均电子数，PIMC 参考约为 0.895。内峰减谷差是 $[0.6,0.9)$ 与 $[1.2,1.5)$ 两段平均 $dN/dr$ 之差。下表取整体尺度校正后的配对差，符号为实验组减对照组，± 为评估批次的配对标准误。
+壳层数是每个构型中落在区间 1<r<2 的平均电子数，PIMC 参考约为 0.895。内峰减谷差是区间 [0.6,0.9) 与 [1.2,1.5) 的平均径向密度 dN/dr 之差。下表取整体尺度校正后的配对差，符号为实验组减对照组，± 为评估批次的配对标准误。
 
 | 实验组与对照组 | 固定条件 | 壳层数差 | 内峰减谷差的变化 |
 |---|---|---:|---:|
@@ -22,7 +22,7 @@ SR 在原架构上也降低了自由能（−0.02471 ± 0.00278）。等变模�
 
 ### 速度场怎样表达内外壳的协同位移？
 
-在一个内侧、五个外侧电子的典型构型中，内侧电子的邻居方向容易相互抵消，外侧电子的邻居往往集中在一侧。第一轮消息传递为每个电子保留 6 个不变标量和 3 个二维矢量。令 $q_i=x_i-\bar{x}$，以 $c$ 表示矢量通道，$a_{ijc}$ 是由两个半径、粒子间距和 ODE 时间算出的标量权重：
+在一个内侧、五个外侧电子的典型构型中，内侧电子的邻居方向容易相互抵消，外侧电子的邻居往往集中在一侧。第一轮消息传递为每个电子保留 6 个不变标量和 3 个二维矢量。记去质心坐标为 `q_i=x_i−x̄`，`c` 表示矢量通道，`a_ijc` 是由两个半径、粒子间距和 ODE 时间算出的标量权重：
 
 $$
 d_{ij}=\frac{q_j-q_i}{\sqrt{9+\lVert q_j-q_i\rVert^2}},\qquad
@@ -37,39 +37,39 @@ d_{ij}\cdot v_{ic}^{(1)},\qquad
 d_{ij}\cdot v_{jc}^{(1)}.
 $$
 
-网络根据这些不变量计算标量权重 $b_{ijc}$ 和 $g_{ijc}$：
+网络根据这些不变量计算标量权重 `b_ijc` 和 `g_ijc`：
 
 $$
 v_{ic}^{(2)}=v_{ic}^{(1)}+\frac{1}{N-1}\sum_{j\ne i}
 \left(b_{ijc}\,d_{ij}+g_{ijc}\,v_{jc}^{(1)}\right).
 $$
 
-最后一项把邻居自身的环境方向传给电子 $i$。因此，即使某对电子间距相同，第三个电子的位置也能改变这对电子对速度的贡献。读出层组合径向位移与上述矢量，减去平均速度，得到 $u_i$。新增后段的 ODE 为
+最后一项把邻居自身的环境方向传给电子 `i`。因此，即使某对电子间距相同，第三个电子的位置也能改变这对电子对速度的贡献。读出层组合径向位移与上述矢量，减去平均速度，得到 `u_i`。新增后段的 ODE 为
 
 $$
 I=\sum_k\lVert q_k\rVert^2,\qquad
 \dot{x}_i=\frac{Iu_i-q_i\sum_k q_k\cdot u_k}{I+1}.
 $$
 
-连续时间下有 $\sum_i\dot{x}_i=0$ 且 $\dot I=0$。电子仍可向内或向外作补偿位移，因而能在整体大小固定时重排壳层。初始读出权重为零，后段从恒等映射开始学习。新增场用 JAX 自动微分计算完整 $12\times12$ 速度 Jacobian 的迹作为散度。[速度场源码](Z8-equivariant-SR/FermiFlow-code/equivariant_field.py)
+连续时间下有 `Σ_i ẋ_i=0` 且 `Ī=0`。电子仍可向内或向外作补偿位移，因而能在整体大小固定时重排壳层。初始读出权重为零，后段从恒等映射开始学习。新增场用 JAX 自动微分计算完整 `12×12` 速度 Jacobian 的迹作为散度。[速度场源码](Z8-equivariant-SR/FermiFlow-code/equivariant_field.py)
 
 ### SR 怎样选择一步更新？
 
-随机重构（stochastic reconfiguration，SR）按波函数对参数变化的敏感度调整自由能下降方向。对实波函数，令 $O_a=\partial_{\theta_a}\log|\psi_\theta(x,s)|$，其中 $s$ 是离散参考态。代码从重要性加权样本估计 Flow 块的协方差，态占据 logits 使用类别分布的 Fisher 矩阵：
+随机重构（stochastic reconfiguration，SR）按波函数对参数变化的敏感度调整自由能下降方向。对实波函数，令 `O_a=∂_θa log|ψ_θ(x,s)|`，其中 `s` 是离散参考态。代码从重要性加权样本估计 Flow 块的协方差，态占据 logits 使用类别分布的 Fisher 矩阵：
 
 $$
-G_{\rm flow}=\langle OO^\top\rangle_w-\langle O\rangle_w\langle O\rangle_w^\top,\qquad
-G_{\rm occ}=\operatorname{diag}(p)-pp^\top.
+G_{\mathrm{flow}}=\langle OO^\top\rangle_w-\langle O\rangle_w\langle O\rangle_w^\top,\qquad
+G_{\mathrm{occ}}=\mathrm{diag}(p)-pp^\top.
 $$
 
-对每个块，记 $H=G+\lambda\mathbb{1}$，先求带阻尼的下降步 $d$，再把更新的度量平方长度限制在 $\epsilon$ 以内：
+对每个块，记 `H=G+λI`（`I` 为单位矩阵），先求带阻尼的下降步 `d`，再把更新的度量平方长度限制在 `ε` 以内：
 
 $$
 d=-\eta H^{-1}\nabla F,\qquad
 \Delta\theta=d\min\left(1,\sqrt{\frac{\epsilon}{d^\top H d}}\right).
 $$
 
-零梯度对应零更新。固定 SR 使用 $\lambda=10^{-3}$、$\eta=0.1$、$\epsilon=10^{-4}$。这允许相互补偿的参数协同移动，同时约束会大幅改变当前波函数的更新。[SR 源码](Z8-equivariant-SR/FermiFlow-code/sr.py) · [运行参数](Z8-equivariant-SR/run.json)
+零梯度对应零更新。固定 SR 使用 λ=10⁻³、η=0.1、ε=10⁻⁴。这允许相互补偿的参数协同移动，同时约束会大幅改变当前波函数的更新。[SR 源码](Z8-equivariant-SR/FermiFlow-code/sr.py) · [运行参数](Z8-equivariant-SR/run.json)
 
 ### 长训练后，与 PIMC 接近到什么程度？
 
