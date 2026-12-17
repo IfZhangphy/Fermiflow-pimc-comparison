@@ -142,7 +142,7 @@ G_{\mathrm{flow}}=
 \langle OO^\top\rangle_w-
 \langle O\rangle_w\langle O\rangle_w^\top,
 \qquad
-G_{\mathrm{occ}}=\operatorname{diag}(p)-pp^\top.
+G_{\mathrm{occ}}=\mathrm{diag}(p)-pp^\top.
 $$
 
 对每个参数块加入阻尼，得到矩阵 `H`，再计算下降方向和原始更新：
