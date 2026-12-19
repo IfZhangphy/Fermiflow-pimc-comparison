@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "smoke": false,
+  "epochs": 200,
+  "eval_every": 100,
+  "evaluations": [
+    100,
+    200
+  ],
+  "seeds": [
+    81213,
+    91317
+  ],
+  "arms": [
+    {
+      "arm": "shape80_sr",
+      "architecture": "shape80",
+      "optimizer": "sr",
+      "kind": "shape_post",
+      "width": 8,
+      "parameters": 80
+    },
+    {
+      "arm": "shape330_sr",
+      "architecture": "shape330",
+      "optimizer": "sr",
+      "kind": "shape_post",
+      "width": 33,
+      "parameters": 330
+    },
+    {
+      "arm": "scalar333_sr",
+      "architecture": "scalar333",
+      "optimizer": "sr",
+      "kind": "scalar_message_post",
+      "width": 8,
+      "parameters": 333
+    },
+    {
+      "arm": "vector327_sr",
+      "architecture": "vector327",
+      "optimizer": "sr",
+      "kind": "equivariant_one_post",
+      "width": 8,
+      "parameters": 327
+    },
+    {
+      "arm": "vector330_sr",
+      "architecture": "vector330",
+      "optimizer": "sr",
+      "kind": "equivariant_post",
+      "width": 8,
+      "parameters": 330
+    },
+    {
+      "arm": "shape330_adam_cos",
+      "architecture": "shape330",
+      "optimizer": "adam_cos",
+      "kind": "shape_post",
+      "width": 33,
+      "parameters": 330
+    },
+    {
+      "arm": "vector330_adam_cos",
+      "architecture": "vector330",
+      "optimizer": "adam_cos",
+      "kind": "equivariant_post",
+      "width": 8,
+      "parameters": 330
+    },
+    {
+      "arm": "vector330_adam_fixed",
+      "architecture": "vector330",
+      "optimizer": "adam_fixed",
+      "kind": "equivariant_post",
+      "width": 8,
+      "parameters": 330
+    },
+    {
+      "arm": "vector330_sr_cos",
+      "architecture": "vector330",
+      "optimizer": "sr_cos",
+      "kind": "equivariant_post",
+      "width": 8,
+      "parameters": 330
+    }
+  ],
+  "jobs": 18,
+  "effective_batch": 8192,
+  "checkpoint_sha256": "2b06d8c994a31ace30c9cc17b7cd3de97c4b204039c4dbc65c10b14729d62f6e",
+  "source_files": {
+    "breathing.py": "1b30ea519a4c73d64ad8024fe3dfb71e0db06080250904da4d70c63f0ae8d0b6",
+    "controls.py": "0d8ac8aba21b756e6da72966949c2412c652408748a08fdb32fd52f43325ae42",
+    "correlation_field.py": "71fe45cb70dff0596e7e4b731a7630096347c4e6806197ba2911f6e2777ae315",
+    "environment_field.py": "a8bbd51e3b807396fdc245f8ecfa4151cee24972b5421eeb9952c43bb09374db",
+    "equivariant_field.py": "c55e6c6206ff11012f7e91227ba7d2a308fbdf1239785a635a2857bec04e08c0",
+    "evaluate_ab.py": "74e3136b409b22c091bc6172ca08931725237059a5755b8522c97ef2a5f1d20f",
+    "experiment_io.py": "c67fed2eb80f76300c7edca888ca9fdd5cf81b9a091437d906f27c2e44497118",
+    "fermiflow_jax.py": "0bfb1a942b157d5db6fe43873b55ff37aef05e1de18980e7f9f3f8be16760dab",
+    "fwdlap.py": "9282eee65b0e554554b0d20938e139a7290270359604f9853eb7bd797e8efc1a",
+    "joint_observables.py": "2acf6f19c8234d98ebbf6dbb2239e7186b4af1ba2379f62c65c941066a50e203",
+    "occupation_model.py": "bfeae116d627e4fc699007fb6428ebeaf2949e39ec7f11e788c968fd071b7212",
+    "ode_kernels.py": "e31de233a63963a5c4a74719c71b593005e416cc9a788d3b4378b2319d403a1d",
+    "post_field.py": "7ed89953728d5962195ef7155ad71b9932613c9e0a2cd18bf206f753278eb77d",
+    "run_controls.py": "4e9c7910474fd8bf1843bc714a01e9454ba242a3a291b77d62046bcb4bcc0852",
+    "scalar_message_field.py": "7ad00073eae839c2a18996719a77de47f09ad29f3975646e916016101937ae3e",
+    "sr.py": "13576b5b0b6870901236981e4c6e7e047eb453fa7699d74b60618d6ee181085d",
+    "summarize_controls.py": "7aa7ebc980babb787791897d23a0d32d3e3602258e8bd78cfaa6021c99f2258b",
+    "train_joint.py": "bfaa029f0ed8699575ef6c6bb7734afb300f101d9174f8bde7391a804accc950",
+    "validate_controls.py": "f7bbcf82ae4225c3c40d1e0e408607c37ba4eba7b756736e5ddf17a0ac1da50b"
+  }
+}
